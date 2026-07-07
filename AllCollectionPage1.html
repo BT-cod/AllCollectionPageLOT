@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Collections — Legend of Toys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#17171a;
+    --surface:#1f1f24;
+    --surface2:#26262c;
+    --line:#34343b;
+    --text:#f4f1ea;
+    --text-dim:#9a98a3;
+    --yellow:#ffc93c;
+    --red:#ff4b3e;
+    --green:#33d17a;
+    --blue:#4fb6ff;
+    --violet:#b08bff;
+    --orange:#ff9f45;
+    --grey:#9aa0ab;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{font-family:'Anton',sans-serif; letter-spacing:.02em; text-transform:uppercase;}
+  .mono{font-family:'Space Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  button{font-family:inherit; cursor:pointer;}
+  img,svg{display:block;}
+
+  /* ===== promo strip ===== */
+  .promo-strip{
+    background:var(--yellow);
+    color:#1a1a1a;
+    text-align:center;
+    font-weight:700;
+    font-size:.78rem;
+    letter-spacing:.03em;
+    padding:8px 12px;
+    text-transform:uppercase;
+  }
+
+  /* ===== header ===== */
+  header.site{
+    position:sticky; top:0; z-index:60;
+    background:rgba(23,23,26,.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 5vw;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{
+    font-family:'Anton',sans-serif;
+    font-size:1.35rem;
+    letter-spacing:.03em;
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{width:10px; height:10px; border-radius:50%; background:var(--red); box-shadow:0 0 12px var(--red);}
+  .header-actions{display:flex; align-items:center; gap:18px;}
+  .icon-btn{
+    background:none; border:none; color:var(--text); position:relative;
+    display:flex; align-items:center; justify-content:center; width:38px; height:38px;
+    border-radius:50%; transition:background .2s;
+  }
+  .icon-btn:hover{background:var(--surface2);}
+  .count-badge{
+    position:absolute; top:-2px; right:-2px; background:var(--red); color:#fff;
+    font-size:.6rem; font-weight:700; border-radius:50%; width:16px; height:16px;
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  /* ===== sticky filter bar ===== */
+  .filter-bar{
+    position:sticky; top:66px; z-index:55;
+    background:rgba(23,23,26,.96);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+    padding:14px 5vw;
+    display:flex; align-items:center; gap:14px;
+    transition:padding .25s;
+  }
+  .filter-bar.compact{padding:8px 5vw;}
+  .pills{
+    display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; flex:1;
+    padding-bottom:2px;
+  }
+  .pills::-webkit-scrollbar{display:none;}
+  .pill{
+    flex:none;
+    border:1px solid var(--line);
+    background:var(--surface);
+    color:var(--text-dim);
+    padding:9px 16px;
+    border-radius:999px;
+    font-size:.82rem;
+    font-weight:600;
+    display:flex; align-items:center; gap:6px;
+    white-space:nowrap;
+    transition:all .2s;
+  }
+  .pill:hover{border-color:var(--yellow); color:var(--text);}
+  .pill.active{background:var(--yellow); color:#1a1a1a; border-color:var(--yellow);}
+  .pill .dot{width:7px; height:7px; border-radius:50%; background:currentColor;}
+
+  .search-wrap{
+    position:relative; flex:none; width:220px;
+  }
+  .search-wrap input{
+    width:100%; background:var(--surface); border:1px solid var(--line); color:var(--text);
+    padding:9px 14px 9px 34px; border-radius:999px; font-size:.82rem; outline:none;
+  }
+  .search-wrap input:focus{border-color:var(--yellow);}
+  .search-wrap svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.5; width:14px; height:14px;}
+
+  /* ===== hero ===== */
+  .hero{
+    display:grid;
+    grid-template-columns:1.7fr 1fr;
+    gap:18px;
+    padding:22px 5vw 10px;
+  }
+  .hero-main{
+    position:relative;
+    border-radius:24px;
+    min-height:340px;
+    overflow:hidden;
+    background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 2px, transparent 2px 26px),
+      radial-gradient(circle at 80% 20%, rgba(255,201,60,.25), transparent 55%),
+      linear-gradient(135deg,#26262c,#151517);
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:34px;
+    border:1px solid var(--line);
+  }
+  .hero-main::after{
+    content:"";
+    position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(0,0,0,.55), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-tag{
+    position:relative; z-index:2;
+    display:inline-flex; align-items:center; gap:6px; width:fit-content;
+    background:var(--red); color:#fff; font-weight:700; font-size:.72rem;
+    padding:5px 12px; border-radius:999px; text-transform:uppercase; margin-bottom:14px;
+    letter-spacing:.04em;
+  }
+  .hero-main h1{
+    position:relative; z-index:2;
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    line-height:.95;
+    color:var(--text);
+  }
+  .hero-main h1 span{color:var(--yellow);}
+  .hero-main p{
+    position:relative; z-index:2;
+    max-width:440px; color:var(--text-dim); margin-top:12px; font-size:.95rem;
+  }
+  .hero-cta{
+    position:relative; z-index:2;
+    margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;
+  }
+  .btn{
+    padding:13px 24px; border-radius:999px; font-weight:700; font-size:.85rem;
+    border:none; display:inline-flex; align-items:center; gap:8px; transition:transform .15s, box-shadow .15s;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn-solid{background:var(--yellow); color:#1a1a1a;}
+  .btn-solid:hover{box-shadow:0 8px 22px rgba(255,201,60,.35); transform:translateY(-2px);}
+  .btn-ghost{background:rgba(255,255,255,.08); color:var(--text); border:1px solid rgba(255,255,255,.2);}
+  .btn-ghost:hover{background:rgba(255,255,255,.15); transform:translateY(-2px);}
+
+  .hero-side{display:flex; flex-direction:column; gap:18px;}
+  .promo-card{
+    flex:1;
+    border-radius:22px;
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    display:flex; flex-direction:column; justify-content:flex-end; min-height:150px;
+  }
+  .promo-card.a{background:linear-gradient(135deg,#204d3a,#122019);}
+  .promo-card.b{background:linear-gradient(135deg,#3a2760,#181022);}
+  .promo-card::before{
+    content:""; position:absolute; right:-30px; top:-30px; width:140px; height:140px; border-radius:50%;
+    background:rgba(255,255,255,.06);
+  }
+  .promo-card .eyebrow{font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--yellow); margin-bottom:6px;}
+  .promo-card h3{font-family:'Anton',sans-serif; font-size:1.35rem; text-transform:uppercase;}
+  .promo-card p{color:var(--text-dim); font-size:.8rem; margin-top:4px;}
+
+  /* ===== section heading ===== */
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:12px;
+    padding:34px 5vw 16px; flex-wrap:wrap;
+  }
+  .section-head h2{font-size:clamp(1.5rem,3vw,2.1rem);}
+  .section-head .sub{color:var(--text-dim); font-size:.85rem; margin-top:4px;}
+  .see-all{font-weight:700; font-size:.8rem; color:var(--yellow); display:flex; align-items:center; gap:4px;}
+
+  /* ===== hot products rail ===== */
+  .hot-rail-wrap{padding:0 5vw 10px; position:relative;}
+  .hot-rail{
+    display:flex; gap:16px; overflow-x:auto; padding:6px 2px 18px;
+    scroll-snap-type:x proximity;
+  }
+  .hot-rail::-webkit-scrollbar{height:6px;}
+  .hot-rail::-webkit-scrollbar-thumb{background:var(--line); border-radius:6px;}
+  .hot-card{
+    flex:none; width:220px; scroll-snap-align:start;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    transition:transform .25s, border-color .25s;
+  }
+  .hot-card:hover{transform:translateY(-6px); border-color:var(--red);}
+  .hot-card .art{height:150px; position:relative;}
+  .hot-card .info{padding:12px 14px 16px;}
+  .flame-badge{
+    position:absolute; top:10px; left:10px; background:var(--red); color:#fff; font-size:.65rem; font-weight:700;
+    padding:4px 8px; border-radius:999px; display:flex; gap:4px; align-items:center; z-index:2;
+  }
+  .rail-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:34px; height:34px; border-radius:50%; background:var(--surface2); border:1px solid var(--line);
+    color:var(--text); display:flex; align-items:center; justify-content:center; z-index:5;
+  }
+  .rail-nav.prev{left:6px;} .rail-nav.next{right:6px;}
+  .rail-nav:hover{background:var(--yellow); color:#1a1a1a;}
+
+  /* ===== toolbar ===== */
+  .toolbar{
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    padding:0 5vw 18px; margin-top:10px;
+  }
+  .result-count{color:var(--text-dim); font-size:.85rem;}
+  .result-count b{color:var(--text);}
+  .toolbar-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  select#sortSelect{
+    background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:10px;
+    padding:9px 12px; font-size:.8rem; outline:none;
+  }
+  .density-toggle{display:flex; border:1px solid var(--line); border-radius:10px; overflow:hidden;}
+  .density-toggle button{
+    background:var(--surface); color:var(--text-dim); border:none; padding:9px 12px; font-size:.8rem; font-weight:600;
+  }
+  .density-toggle button.active{background:var(--yellow); color:#1a1a1a;}
+
+  /* ===== product grid ===== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    grid-auto-rows:230px;
+    grid-auto-flow:dense;
+    gap:16px;
+    padding:0 5vw 40px;
+  }
+  .grid.compact{grid-auto-rows:190px;}
+  .card{
+    grid-column:span 2;
+    grid-row:span 1;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    display:flex; flex-direction:column;
+    overflow:hidden;
+    position:relative;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, opacity .3s;
+  }
+  .card.hidden-item{display:none;}
+  .card:hover{transform:translateY(-6px); border-color:rgba(255,255,255,.28);}
+  .card.feat-big{grid-column:span 4; grid-row:span 2;}
+  .card.feat-wide{grid-column:span 4; grid-row:span 1;}
+  .card.feat-tall{grid-column:span 2; grid-row:span 2;}
+
+  .card .art{
+    position:relative; flex:1; min-height:0;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .card .art .emblem{
+    font-family:'Anton',sans-serif; font-size:2.6rem; color:rgba(255,255,255,.85); opacity:.9;
+    transition:transform .4s;
+  }
+  .card.feat-big .art .emblem, .card.feat-wide .art .emblem{font-size:4rem;}
+  .card:hover .art .emblem{transform:scale(1.08) rotate(-2deg);}
+  .card .cat-icon{position:absolute; bottom:10px; left:10px; opacity:.85; z-index:2;}
+  .badge{
+    position:absolute; top:10px; left:10px; z-index:3; font-size:.62rem; font-weight:700; text-transform:uppercase;
+    padding:4px 9px; border-radius:999px; letter-spacing:.03em;
+  }
+  .badge.hot{background:var(--red); color:#fff;}
+  .badge.new{background:var(--green); color:#0d1c14;}
+  .badge.sale{background:var(--yellow); color:#1a1a1a;}
+  .badge.soldout{background:#4a4a52; color:#dcdce0;}
+  .wish-btn{
+    position:absolute; top:10px; right:10px; z-index:3; width:32px; height:32px; border-radius:50%;
+    background:rgba(20,20,22,.55); border:1px solid rgba(255,255,255,.15); color:#fff;
+    display:flex; align-items:center; justify-content:center; transition:all .2s;
+  }
+  .wish-btn:hover{background:rgba(20,20,22,.85);}
+  .wish-btn.active svg{fill:var(--red); stroke:var(--red);}
+  .quick-add{
+    position:absolute; left:10px; right:10px; bottom:-46px; z-index:3;
+    background:var(--yellow); color:#1a1a1a; border:none; border-radius:10px; padding:10px; font-weight:700; font-size:.78rem;
+    transition:bottom .25s; display:flex; align-items:center; justify-content:center; gap:6px;
+  }
+  .card:hover .quick-add{bottom:10px;}
+  .card.is-soldout .quick-add{background:var(--surface2); color:var(--text-dim);}
+
+  .card .info{padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px;}
+  .card .eyebrow{font-size:.66rem; text-transform:uppercase; letter-spacing:.05em; color:var(--text-dim); font-weight:600;}
+  .card h3{font-size:.92rem; font-weight:700; line-height:1.25;}
+  .card .rating{display:flex; align-items:center; gap:5px; font-size:.72rem; color:var(--text-dim);}
+  .card .rating .stars{color:var(--yellow); letter-spacing:1px;}
+  .card .price-row{display:flex; align-items:baseline; gap:8px; margin-top:2px;}
+  .card .price{font-family:'Space Mono',monospace; font-weight:700; font-size:.95rem;}
+  .card .price.strike{color:var(--text-dim); text-decoration:line-through; font-size:.78rem; font-weight:400;}
+
+  .load-more-wrap{display:flex; justify-content:center; padding:0 5vw 60px;}
+  .load-more{
+    background:var(--surface); border:1px solid var(--line); color:var(--text); padding:14px 30px; border-radius:999px;
+    font-weight:700; font-size:.85rem; display:flex; align-items:center; gap:8px; transition:all .2s;
+  }
+  .load-more:hover{border-color:var(--yellow); color:var(--yellow);}
+
+  /* ===== footer ===== */
+  footer.site{
+    border-top:1px solid var(--line); padding:30px 5vw; text-align:center; color:var(--text-dim); font-size:.78rem;
+  }
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:var(--text); color:#181818; padding:12px 20px; border-radius:999px; font-weight:700; font-size:.82rem;
+    display:flex; align-items:center; gap:8px; opacity:0; pointer-events:none; transition:all .3s; z-index:200;
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+  .toast .tick{color:var(--green);}
+
+  /* ===== quick view modal ===== */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(10,10,10,.7); backdrop-filter:blur(4px);
+    display:flex; align-items:center; justify-content:center; z-index:300; opacity:0; pointer-events:none; transition:opacity .25s;
+    padding:20px;
+  }
+  .modal-backdrop.show{opacity:1; pointer-events:auto;}
+  .modal{
+    background:var(--surface); border:1px solid var(--line); border-radius:22px; max-width:720px; width:100%;
+    display:grid; grid-template-columns:1fr 1fr; overflow:hidden; transform:scale(.94); transition:transform .25s;
+    max-height:86vh;
+  }
+  .modal-backdrop.show .modal{transform:scale(1);}
+  .modal .art{min-height:280px; display:flex; align-items:center; justify-content:center; position:relative;}
+  .modal .art .emblem{font-family:'Anton',sans-serif; font-size:5rem; color:rgba(255,255,255,.85);}
+  .modal .body{padding:28px; overflow-y:auto;}
+  .modal .close{position:absolute; top:14px; right:14px; background:rgba(0,0,0,.4); border:none; color:#fff; width:32px; height:32px; border-radius:50%; z-index:5;}
+  .modal .body h2{font-size:1.4rem; margin-bottom:6px;}
+  .modal .body .price-row{display:flex; gap:10px; align-items:baseline; margin:10px 0;}
+  .modal .body .price{font-family:'Space Mono',monospace; font-size:1.3rem; font-weight:700;}
+  .modal .body .desc{color:var(--text-dim); font-size:.85rem; line-height:1.5; margin:12px 0 18px;}
+  .swatches{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap;}
+  .swatch{width:26px; height:26px; border-radius:50%; border:2px solid rgba(255,255,255,.2); cursor:pointer;}
+  .swatch.sel{border-color:var(--yellow);}
+
+  /* ===== speedometer scroll gauge ===== */
+  .gauge-wrap{
+    position:fixed; bottom:22px; right:22px; z-index:150;
+    width:76px; height:76px; border-radius:50%;
+    background:var(--surface); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+  }
+  .gauge-wrap .pct{position:absolute; font-family:'Space Mono',monospace; font-size:.7rem; font-weight:700; color:var(--text-dim);}
+  .gauge-label{
+    position:absolute; bottom:100px; right:22px; background:var(--surface); border:1px solid var(--line); color:var(--text-dim);
+    font-size:.68rem; padding:6px 10px; border-radius:8px; opacity:0; transition:opacity .3s; white-space:nowrap;
+  }
+  .gauge-wrap:hover + .gauge-label, .gauge-label.show{opacity:1;}
+
+  /* ===== responsive ===== */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(4,1fr);}
+    .card{grid-column:span 2;}
+    .card.feat-big{grid-column:span 4; grid-row:span 2;}
+    .card.feat-wide{grid-column:span 4;}
+    .hero{grid-template-columns:1fr;}
+    .hero-side{flex-direction:row;}
+  }
+  @media (max-width:640px){
+    header.site{padding:12px 5vw;}
+    .filter-bar{top:60px; flex-wrap:wrap;}
+    .search-wrap{width:100%; order:3;}
+    .grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:200px;}
+    .card, .card.feat-wide, .card.feat-tall{grid-column:span 2; grid-row:span 1;}
+    .card.feat-big{grid-column:span 2; grid-row:span 2;}
+    .hero-side{flex-direction:column;}
+    .gauge-wrap{width:60px; height:60px; bottom:14px; right:14px;}
+    .toolbar{justify-content:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<div class="promo-strip">🏁 NEW AROUND HERE? USE CODE <strong>LOTENTRY</strong> FOR 5% OFF &nbsp;•&nbsp; PAY PREPAID, GET 3% EXTRA OFF 🏁</div>
+
+<header class="site">
+  <div class="logo"><span class="dot"></span>LEGEND OF TOYS</div>
+  <div class="header-actions">
+    <button class="icon-btn" title="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="icon-btn" title="Wishlist">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      <span class="count-badge" id="wishCount">0</span>
+    </button>
+    <button class="icon-btn" title="Cart">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>
+      <span class="count-badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="filter-bar" id="filterBar">
+  <div class="pills" id="pillRow"></div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="Search legends...">
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-main">
+    <span class="hero-tag">🏁 All Collections</span>
+    <h1 class="display">Fuel the fun.<br>Live the <span>Legend.</span></h1>
+    <p>30+ machines built for drift, dirt, sky and site. Pick your legend and start the story.</p>
+    <div class="hero-cta">
+      <button class="btn btn-solid" onclick="document.getElementById('toolbar').scrollIntoView({behavior:'smooth'})">Shop All 34 Products →</button>
+      <button class="btn btn-ghost" onclick="setCategory('new')">See New Arrivals</button>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="promo-card a">
+      <div class="eyebrow">Off-Road</div>
+      <h3 class="display">Dune Racers</h3>
+      <p>Built to eat dirt for breakfast.</p>
+    </div>
+    <div class="promo-card b">
+      <div class="eyebrow">Free Shipping</div>
+      <h3 class="display">Over ₹2,999</h3>
+      <p>Every legend, delivered.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-head">
+  <div>
+    <h2 class="display">🔥 Hot Products</h2>
+    <div class="sub">The most-loved legends this month</div>
+  </div>
+  <a class="see-all" href="#" onclick="setCategory('all'); return false;">View all →</a>
+</div>
+<div class="hot-rail-wrap">
+  <button class="rail-nav prev" onclick="scrollRail(-1)">‹</button>
+  <div class="hot-rail" id="hotRail"></div>
+  <button class="rail-nav next" onclick="scrollRail(1)">›</button>
+</div>
+
+<div class="section-head" id="toolbar-head">
+  <div>
+    <h2 class="display">All Products</h2>
+    <div class="sub" id="resultSub">Every legend in one garage</div>
+  </div>
+</div>
+
+<div class="toolbar" id="toolbar">
+  <div class="result-count"><b id="resultCount">34</b> products</div>
+  <div class="toolbar-right">
+    <select id="sortSelect" onchange="renderGrid()">
+      <option value="featured">Sort: Featured</option>
+      <option value="price-asc">Price: Low to High</option>
+      <option value="price-desc">Price: High to Low</option>
+      <option value="rating">Top Rated</option>
+      <option value="new">Newest</option>
+    </select>
+    <div class="density-toggle">
+      <button id="btnComfy" class="active" onclick="setDensity('comfy')">Grid</button>
+      <button id="btnCompact" onclick="setDensity('compact')">Compact</button>
+    </div>
+  </div>
+</div>
+
+<div class="grid" id="productGrid"></div>
+
+<div class="load-more-wrap">
+  <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Load more legends ↓</button>
+</div>
+
+<footer class="site">
+  © 2026 LEGEND OF TOYS — Fuel the Fun. Live the Legend. · This is a concept design for the All Collections page.
+</footer>
+
+<div class="toast" id="toast"><span class="tick">✓</span> <span id="toastMsg">Added to cart</span></div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">✕</button>
+    <div class="art" id="modalArt"></div>
+    <div class="body">
+      <div class="eyebrow" id="modalCat" style="color:var(--yellow); font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em;"></div>
+      <h2 class="display" id="modalName"></h2>
+      <div class="rating" id="modalRating" style="color:var(--text-dim); font-size:.8rem; display:flex; gap:6px; align-items:center;"></div>
+      <div class="price-row">
+        <span class="price" id="modalPrice"></span>
+        <span class="price strike" id="modalOldPrice"></span>
+      </div>
+      <p class="desc" id="modalDesc"></p>
+      <div class="swatches" id="modalSwatches"></div>
+      <button class="btn btn-solid" style="width:100%; justify-content:center;" onclick="addToCart(currentModalId); closeModal();">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<div class="gauge-wrap" id="gaugeWrap">
+  <svg width="76" height="76" viewBox="0 0 76 76">
+    <path d="M12,58 A28,28 0 1,1 64,58" fill="none" stroke="#34343b" stroke-width="6" stroke-linecap="round"/>
+    <path id="gaugeArc" d="M12,58 A28,28 0 1,1 64,58" fill="none" stroke="#ffc93c" stroke-width="6" stroke-linecap="round" stroke-dasharray="132" stroke-dashoffset="132"/>
+  </svg>
+  <span class="pct" id="gaugePct">0%</span>
+</div>
+<div class="gauge-label" id="gaugeLabel">Throttle: scroll progress</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const CATS = [
+  {key:'all', label:'All', color:'#ffc93c'},
+  {key:'drift', label:'Drift RC', color:'#ff4b3e'},
+  {key:'offroad', label:'Off-Road', color:'#33d17a'},
+  {key:'mini', label:'1:64 Scale', color:'#4fb6ff'},
+  {key:'hobby', label:'Hobby Grade', color:'#ffc93c'},
+  {key:'construction', label:'Construction', color:'#ff9f45'},
+  {key:'aviation', label:'Aviation', color:'#b08bff'},
+  {key:'parts', label:'Spare Parts', color:'#9aa0ab'},
+  {key:'new', label:'New Arrivals', color:'#33d17a'},
+];
+
+const hueMap = {drift:6, offroad:152, mini:200, hobby:45, construction:28, aviation:262, parts:220};
+
+function mk(id,name,cat,price,old,rating,reviews,badge,feat,hueOff=0,desc){
+  return {id,name,cat,price,old,rating,reviews,badge,feat,hue:(hueMap[cat]+hueOff)%360,desc};
+}
+
+const PRODUCTS = [
+  mk(1,'Shadow RC Drift Car','drift',2199,3999,4.8,96,'hot','feat-big',0,'A tarmac-black drifter tuned for tight corners and long slides. Comes with cones and spare wheels.'),
+  mk(2,'Ghost RC Drift Car','drift',2099,3499,4.7,126,'hot',null,10,'4-wheel-drive drift machine with 9 colorways, from Burnout Yellow to Rally Purple.'),
+  mk(3,'Flare 2.0 RC Drift Car','drift',2199,3999,4.9,252,'hot','feat-wide',20,'The most-loved drifter in the lineup — rebuilt with sharper handling and a punchier motor.'),
+  mk(4,"Flare Legend's Edition",'drift',3999,5999,4.9,28,'sale',null,-15,'Gyroscope-stabilised drift car for the legends who want it all.'),
+  mk(5,'Dash Mini RC Car','mini',2099,3999,4.6,58,'hot','feat-tall',0,'Pocket-sized 1:64 scale racer with 9 colorways and full certification testing.'),
+  mk(6,'Nitro Mini RC Car','mini',2799,3499,4.5,63,null,null,15,'Track-tuned mini with a nitro-inspired paint job and 5 colorways.',),
+  mk(7,'Fang RC Excavator','construction',1999,2499,4.7,70,'new','feat-wide',0,'6-channel excavator built for real dirt-moving play, parents-approved.'),
+  mk(8,'Knox Off-Road RC Truck','offroad',1599,2499,4.6,59,null,null,0,'Adventure-ready off-roader with 5 rugged colorways for dust and trail.'),
+  mk(9,'Night Wolf Drift Car','drift',2299,3799,4.6,44,null,null,-8,'The street-legend drifter — low stance, high attitude.'),
+  mk(10,'Iris Aerial Drone','aviation',3299,4499,4.8,81,'hot','feat-tall',0,'The eye in the sky. 4K stabilised aerial cam with return-to-home.'),
+  mk(11,'L.O.T Aviation Wisp','aviation',2799,3999,4.5,37,'new',null,20,'Lightweight beginner drone built for backyard flight school.'),
+  mk(12,'Titan RC Crawler','hobby',4499,5999,4.9,112,'hot','feat-big',0,'Hobby-grade rock crawler with metal gearing and real suspension travel.'),
+  mk(13,'Rumble Off-Road Buggy','offroad',1899,2799,4.4,33,null,null,15,'High-torque buggy tuned for sand dunes and gravel.'),
+  mk(14,'Vortex Mini RC Car','mini',1799,2599,4.3,21,null,null,-10,'Compact scale racer, big personality — 6 colorways.'),
+  mk(15,'Blitz RC Drift Car','drift',2399,3899,4.7,88,null,null,12,'Balanced chassis for drifters just leveling up from mini scale.'),
+  mk(16,'Colossus RC Bulldozer','construction',2299,2999,4.6,29,null,null,10,'Push, scoop, repeat. Full-motion blade and tracks.'),
+  mk(17,'Falcon Racing Drone','aviation',3799,4999,4.5,18,'sale','feat-wide',-15,'Speed-focused FPV-ready drone for backyard racing leagues.'),
+  mk(18,'Phantom RC Drift Car','drift',2599,4199,4.8,145,'hot',null,-5,'Signature smoke-effect chassis with pro-level drift geometry.'),
+  mk(19,'Cinder Off-Road Truck','offroad',1699,2399,4.3,26,null,null,-6,'Entry-level trail runner built tough for first-time off-roaders.'),
+  mk(20,'Apex Hobby Truggy','hobby',5299,6999,4.9,64,'hot',null,-8,'Race-tuned truggy with adjustable suspension for serious hobbyists.'),
+  mk(21,'Comet Mini RC Car','mini',1699,2399,4.2,19,'new',null,25,'The lightest mini in the lineup, built for pure speed runs.'),
+  mk(22,'Orbit Aerial Drone','aviation',2999,3999,4.4,22,null,null,5,'Steady hover, simple controls — a great first flyer.'),
+  mk(23,'Granite RC Excavator','construction',2199,2899,4.5,31,null,'feat-tall',12,'Boulder-grade digger arm with 3-axis articulation.'),
+  mk(24,'Ronin RC Drift Car','drift',2799,4399,4.7,53,null,null,25,'Precision-balanced drifter designed with the racing purists in mind.'),
+  mk(25,'Ember Off-Road Buggy','offroad',1999,2799,4.4,27,'new',null,-12,'Fire-orange trail buggy with reinforced roll cage.'),
+  mk(26,'Quartz Mini RC Car','mini',1899,2699,4.3,24,null,null,-20,'Crystal-clear body shell over a race-tuned mini chassis.'),
+  mk(27,'Talon Racing Drone','aviation',4199,5499,4.6,15,null,null,-20,'Sharp-turning aerial racer with reinforced propeller guards.'),
+  mk(28,'Bastion RC Crane','construction',2599,3399,4.5,19,null,null,-10,'Full-extension crane arm for serious construction-site play.'),
+  mk(29,'Reaper RC Drift Car','drift',2999,4699,4.8,71,'hot',null,18,'The flagship drifter — max power, max attitude, max legend status.'),
+  mk(30,'Drift Tire Spare Set','parts',399,599,4.6,142,null,null,0,'Replacement drift tires — the ones that actually last.'),
+  mk(31,'RC Battery Pack 2200mAh','parts',699,999,4.7,203,null,null,10,'High-capacity spare battery for longer legend runs.'),
+  mk(32,'Remote Controller — Universal','parts',899,1299,4.5,88,null,null,-10,'Cross-compatible controller for the full L.O.T Cars range.'),
+  mk(33,'Terra Off-Road Rig','offroad',2199,3199,4.6,34,'new','feat-wide',22,'The biggest tires in the off-road lineup, for the roughest terrain.'),
+  mk(34,'Solstice RC Drift Car','drift',2399,3999,4.5,41,'new',null,30,'Limited colorway drop — only while the streak lasts.'),
+];
+
+const ICONS = {
+  drift:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 3l4 4M21 3l-4 4M3 21l4-4M21 21l-4-4" opacity=".8"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>`,
+  offroad:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 18l4-9 5 3 4-7 5 13"/></svg>`,
+  mini:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="9" width="18" height="6" rx="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>`,
+  hobby:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>`,
+  construction:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M4 20h16M6 20V10l6-4 6 4v10M10 20v-5h4v5"/></svg>`,
+  aviation:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2a4 4 0 014 4M12 22a4 4 0 004-4M2 12a4 4 0 014-4M22 12a4 4 0 01-4 4"/></svg>`,
+  parts:`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.6 2.6-2-2z"/></svg>`,
+};
+
+/* ---------------- STATE ---------------- */
+let currentCat = 'all';
+let currentSearch = '';
+let visibleCount = 12;
+let wishlist = new Set();
+let cartCount = 0;
+let currentModalId = null;
+
+/* ---------------- RENDER: pills ---------------- */
+const pillRow = document.getElementById('pillRow');
+CATS.forEach(c=>{
+  const b = document.createElement('button');
+  b.className = 'pill' + (c.key==='all' ? ' active' : '');
+  b.dataset.cat = c.key;
+  b.style.setProperty('color', c.key==='all' ? '' : '');
+  b.innerHTML = `<span class="dot" style="background:${c.color}"></span>${c.label}`;
+  b.onclick = ()=> setCategory(c.key);
+  pillRow.appendChild(b);
+});
+
+function setCategory(key){
+  currentCat = key;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('active', p.dataset.cat===key));
+  visibleCount = 12;
+  renderGrid();
+}
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  currentSearch = e.target.value.toLowerCase();
+  visibleCount = 12;
+  renderGrid();
+});
+
+/* ---------------- card builder ---------------- */
+function cardArtHTML(p, big=false){
+  const hue = p.hue;
+  return `<div class="art" style="background:
+      repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px),
+      linear-gradient(135deg, hsl(${hue},65%,26%), hsl(${(hue+18)%360},60%,12%));">
+      <span class="emblem">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>
+      <span class="cat-icon">${ICONS[p.cat] || ''}</span>
+    </div>`;
+}
+
+function badgeHTML(p){
+  if(p.badge==='hot') return `<span class="badge hot">🔥 Hot</span>`;
+  if(p.badge==='new') return `<span class="badge new">New</span>`;
+  if(p.badge==='sale') return `<span class="badge sale">Sale</span>`;
+  return '';
+}
+
+function starRow(rating){
+  const full = Math.round(rating);
+  return `<span class="stars">${'★'.repeat(full)}${'☆'.repeat(5-full)}</span>`;
+}
+
+function buildCard(p){
+  const el = document.createElement('div');
+  el.className = 'card' + (p.feat ? ' '+p.feat : '');
+  el.dataset.cat = p.cat;
+  el.innerHTML = `
+    ${badgeHTML(p)}
+    <button class="wish-btn ${wishlist.has(p.id)?'active':''}" onclick="toggleWish(${p.id}, this); event.stopPropagation();">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+    </button>
+    <div class="art-wrap" onclick="openModal(${p.id})" style="flex:1; display:flex; cursor:pointer;">
+      ${cardArtHTML(p)}
+    </div>
+    <button class="quick-add" onclick="addToCart(${p.id}); event.stopPropagation();">
+      ${p.badge==='soldout' ? 'Notify Me' : '+ Quick Add'}
+    </button>
+    <div class="info" onclick="openModal(${p.id})" style="cursor:pointer;">
+      <div class="eyebrow">${CATS.find(c=>c.key===p.cat)?.label || p.cat}</div>
+      <h3>${p.name}</h3>
+      <div class="rating">${starRow(p.rating)} <span>${p.reviews}</span></div>
+      <div class="price-row">
+        <span class="price">₹${p.price.toLocaleString('en-IN')}</span>
+        ${p.old ? `<span class="price strike">₹${p.old.toLocaleString('en-IN')}</span>` : ''}
+      </div>
+    </div>
+  `;
+  return el;
+}
+
+/* ---------------- filtering + sorting ---------------- */
+function getFiltered(){
+  return PRODUCTS.filter(p=>{
+    const catOk = currentCat==='all' ? true : (currentCat==='new' ? p.badge==='new' : p.cat===currentCat);
+    const searchOk = currentSearch ? p.name.toLowerCase().includes(currentSearch) : true;
+    return catOk && searchOk;
+  });
+}
+
+function sortList(list){
+  const mode = document.getElementById('sortSelect').value;
+  const copy = [...list];
+  if(mode==='price-asc') copy.sort((a,b)=>a.price-b.price);
+  else if(mode==='price-desc') copy.sort((a,b)=>b.price-a.price);
+  else if(mode==='rating') copy.sort((a,b)=>b.rating-a.rating);
+  else if(mode==='new') copy.sort((a,b)=> (b.badge==='new') - (a.badge==='new'));
+  return copy;
+}
+
+function renderGrid(){
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  let list = sortList(getFiltered());
+  document.getElementById('resultCount').textContent = list.length;
+  document.getElementById('resultSub').textContent = currentCat==='all' ? 'Every legend in one garage' : 'Showing: ' + (CATS.find(c=>c.key===currentCat)?.label);
+  const shown = list.slice(0, visibleCount);
+  shown.forEach(p=> grid.appendChild(buildCard(p)));
+  document.getElementById('loadMoreBtn').style.display = list.length > visibleCount ? 'flex' : 'none';
+}
+
+function loadMore(){
+  visibleCount += 9;
+  renderGrid();
+}
+
+function setDensity(mode){
+  const grid = document.getElementById('productGrid');
+  grid.classList.toggle('compact', mode==='compact');
+  document.getElementById('btnComfy').classList.toggle('active', mode==='comfy');
+  document.getElementById('btnCompact').classList.toggle('active', mode==='compact');
+}
+
+/* ---------------- hot rail ---------------- */
+function renderHotRail(){
+  const rail = document.getElementById('hotRail');
+  const hots = PRODUCTS.filter(p=>p.badge==='hot');
+  hots.forEach(p=>{
+    const card = document.createElement('div');
+    card.className = 'hot-card';
+    card.onclick = ()=> openModal(p.id);
+    card.innerHTML = `
+      <div class="art" style="background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px),
+        linear-gradient(135deg, hsl(${p.hue},65%,26%), hsl(${(p.hue+18)%360},60%,12%));">
+        <span class="flame-badge">🔥 Hot</span>
+        <span class="emblem" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:2.4rem; color:rgba(255,255,255,.85);">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>
+      </div>
+      <div class="info">
+        <div class="eyebrow" style="font-size:.65rem; text-transform:uppercase; color:var(--text-dim); font-weight:600;">${CATS.find(c=>c.key===p.cat)?.label}</div>
+        <h3 style="font-size:.85rem; font-weight:700; margin:2px 0 6px;">${p.name}</h3>
+        <div class="price-row" style="display:flex; gap:6px; align-items:baseline;">
+          <span class="price" style="font-family:'Space Mono',monospace; font-weight:700; font-size:.88rem;">₹${p.price.toLocaleString('en-IN')}</span>
+          <span class="price strike" style="color:var(--text-dim); text-decoration:line-through; font-size:.72rem;">₹${p.old.toLocaleString('en-IN')}</span>
+        </div>
+      </div>`;
+    rail.appendChild(card);
+  });
+}
+function scrollRail(dir){
+  document.getElementById('hotRail').scrollBy({left: dir*260, behavior:'smooth'});
+}
+
+/* ---------------- wishlist / cart ---------------- */
+function toggleWish(id, btn){
+  if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove('active'); }
+  else { wishlist.add(id); btn.classList.add('active'); showToast('Added to wishlist ♥'); }
+  document.getElementById('wishCount').textContent = wishlist.size;
+}
+function addToCart(id){
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  const p = PRODUCTS.find(x=>x.id===id);
+  showToast('Added "' + (p?p.name:'item') + '" to cart');
+}
+function showToast(msg){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2200);
+}
+
+/* ---------------- quick view modal ---------------- */
+function openModal(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  currentModalId = id;
+  document.getElementById('modalArt').style.background =
+    `repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 22px), linear-gradient(135deg, hsl(${p.hue},65%,26%), hsl(${(p.hue+18)%360},60%,12%))`;
+  document.getElementById('modalArt').innerHTML = `<span class="emblem">${p.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>`;
+  document.getElementById('modalCat').textContent = CATS.find(c=>c.key===p.cat)?.label || p.cat;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalRating').innerHTML = starRow(p.rating) + ` <span>${p.rating} (${p.reviews} reviews)</span>`;
+  document.getElementById('modalPrice').textContent = '₹' + p.price.toLocaleString('en-IN');
+  document.getElementById('modalOldPrice').textContent = p.old ? '₹' + p.old.toLocaleString('en-IN') : '';
+  document.getElementById('modalDesc').textContent = p.desc;
+  const sw = document.getElementById('modalSwatches');
+  sw.innerHTML = '';
+  const swatchColors = ['#1a1a1a','#e0e0e0', `hsl(${p.hue},70%,45%)`, `hsl(${(p.hue+40)%360},70%,45%)`];
+  swatchColors.forEach((c,i)=>{
+    const s = document.createElement('div');
+    s.className = 'swatch' + (i===0?' sel':'');
+    s.style.background = c;
+    s.onclick = ()=>{ sw.querySelectorAll('.swatch').forEach(x=>x.classList.remove('sel')); s.classList.add('sel'); };
+    sw.appendChild(s);
+  });
+  document.getElementById('modalBackdrop').classList.add('show');
+}
+function closeModal(){ document.getElementById('modalBackdrop').classList.remove('show'); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ---------------- sticky bar shrink + speedometer ---------------- */
+window.addEventListener('scroll', ()=>{
+  const bar = document.getElementById('filterBar');
+  bar.classList.toggle('compact', window.scrollY > 80);
+
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH>0 ? Math.min(100, Math.round((window.scrollY/docH)*100)) : 0;
+  const circumference = 132;
+  const offset = circumference - (circumference * pct/100);
+  document.getElementById('gaugeArc').setAttribute('stroke-dashoffset', offset);
+  document.getElementById('gaugePct').textContent = pct + '%';
+  const label = document.getElementById('gaugeLabel');
+  label.textContent = pct >= 98 ? "🏁 Full throttle — you\\'ve seen it all!" : "Throttle: scroll progress";
+  label.classList.toggle('show', pct>=98);
+});
+
+/* ---------------- init ---------------- */
+renderHotRail();
+renderGrid();
+</script>
+</body>
+</html>
