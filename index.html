@@ -48,6 +48,7 @@
 
     .display {
       font-family: 'Anton', sans-serif;
+      font-weight: 100;
       letter-spacing: .02em;
       text-transform: uppercase;
     }
@@ -1065,6 +1066,267 @@
       opacity: 1;
     }
 
+    /* ===== FAQ section ===== */
+    .faq-section {
+      padding: 10px 5vw 60px;
+    }
+
+    .faq-head {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 34px;
+    }
+
+    .faq-head .hero-tag {
+      margin: 0 auto 14px;
+      background: var(--violet);
+    }
+
+    .faq-head h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .faq-head p {
+      color: var(--text-dim);
+      font-size: .9rem;
+      margin-top: 10px;
+    }
+
+    .faq-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .faq-search {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .faq-search input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 12px 16px 12px 40px;
+      border-radius: 999px;
+      font-size: .85rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .faq-search input:focus {
+      border-color: var(--yellow);
+    }
+
+    .faq-search svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: .5;
+      width: 15px;
+      height: 15px;
+    }
+
+    .faq-tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .faq-tag {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--text-dim);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 600;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .faq-tag:hover {
+      border-color: var(--violet);
+      color: var(--text);
+    }
+
+    .faq-tag.active {
+      background: var(--violet);
+      color: #fff;
+      border-color: var(--violet);
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color .25s, background .25s;
+    }
+
+    .faq-item:hover {
+      border-color: rgba(255, 255, 255, .28);
+    }
+
+    .faq-item.open {
+      border-color: var(--yellow);
+      background: var(--surface2);
+    }
+
+    .faq-item.hidden-item {
+      display: none;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .faq-q .q-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .faq-q .cat-chip {
+      flex: none;
+      font-size: .6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      color: var(--text-dim);
+    }
+
+    .faq-q .plus {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background .25s, border-color .25s, transform .3s;
+    }
+
+    .faq-item.open .faq-q .plus {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      transform: rotate(135deg);
+    }
+
+    .faq-q .plus::before,
+    .faq-q .plus::after {
+      content: "";
+      position: absolute;
+      background: var(--text);
+      transition: background .25s;
+    }
+
+    .faq-q .plus::before {
+      width: 11px;
+      height: 2px;
+    }
+
+    .faq-q .plus::after {
+      width: 2px;
+      height: 11px;
+    }
+
+    .faq-item.open .faq-q .plus::before,
+    .faq-item.open .faq-q .plus::after {
+      background: #1a1a1a;
+    }
+
+    .faq-a-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+
+    .faq-item.open .faq-a-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-a-inner {
+      overflow: hidden;
+    }
+
+    .faq-a {
+      padding: 0 20px 20px;
+      color: var(--text-dim);
+      font-size: .85rem;
+      line-height: 1.6;
+    }
+
+    .faq-empty {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: .85rem;
+      padding: 30px 0;
+      display: none;
+    }
+
+    .faq-empty.show {
+      display: block;
+    }
+
+    .faq-cta {
+      max-width: 780px;
+      margin: 34px auto 0;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(255, 201, 60, .06), transparent);
+    }
+
+    .faq-cta div h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .faq-cta div p {
+      color: var(--text-dim);
+      font-size: .82rem;
+    }
+
     /* ===== responsive ===== */
     @media (max-width:1000px) {
       .grid {
@@ -1138,6 +1400,102 @@
 
       .toolbar {
         justify-content: flex-start;
+      }
+
+      /* ---- FAQ mobile cleanup ---- */
+      .faq-section {
+        padding: 6px 5vw 44px;
+      }
+
+      .faq-head {
+        margin-bottom: 22px;
+      }
+
+      .faq-head p {
+        font-size: .82rem;
+      }
+
+      .faq-toolbar {
+        margin-bottom: 14px;
+      }
+
+      .faq-tags {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        justify-content: flex-start;
+        padding-bottom: 2px;
+        margin-bottom: 20px;
+      }
+
+      .faq-tags::-webkit-scrollbar {
+        display: none;
+      }
+
+      .faq-tag {
+        flex: none;
+        padding: 7px 13px;
+        font-size: .72rem;
+      }
+
+      .faq-list {
+        gap: 8px;
+      }
+
+      .faq-item {
+        border-radius: 12px;
+      }
+
+      .faq-q {
+        padding: 14px;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .faq-q .q-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .faq-q .q-left>span:last-child {
+        font-size: .84rem;
+        line-height: 1.35;
+      }
+
+      .faq-q .cat-chip {
+        font-size: .56rem;
+        padding: 2px 7px;
+      }
+
+      .faq-q .plus {
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+      }
+
+      .faq-q .plus::before {
+        width: 9px;
+      }
+
+      .faq-q .plus::after {
+        height: 9px;
+      }
+
+      .faq-a {
+        padding: 0 14px 16px;
+        font-size: .8rem;
+      }
+
+      .faq-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+
+      .faq-cta .btn {
+        width: 100%;
+        justify-content: center;
       }
     }
   </style>
@@ -1254,6 +1612,36 @@
   <div class="load-more-wrap">
     <button class="load-more" id="loadMoreBtn" onclick="loadMore()">Load more legends ↓</button>
   </div>
+
+  <section class="faq-section" id="faqSection">
+    <div class="faq-head">
+      <span class="hero-tag">❓ Got Questions</span>
+      <h2 class="display">Frequently Asked Questions</h2>
+      <p>Everything about shipping, warranty, batteries and building your own garage of legends.</p>
+    </div>
+
+    <div class="faq-toolbar">
+      <div class="faq-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" id="faqSearchInput" placeholder="Search a question...">
+      </div>
+    </div>
+    <div class="faq-tags" id="faqTags"></div>
+
+    <div class="faq-list" id="faqList"></div>
+    <div class="faq-empty" id="faqEmpty">No questions match that search. Try a different term or category.</div>
+
+    <div class="faq-cta">
+      <div>
+        <h4 class="display" style="text-transform:none; letter-spacing:0;">Still stuck?</h4>
+        <p>Our garage crew replies within a few hours.</p>
+      </div>
+      <button class="btn btn-solid" onclick="showToast('Support chat coming soon 🏁')">Chat with us →</button>
+    </div>
+  </section>
 
   <footer class="site">
     © 2026 LEGEND OF TOYS — Fuel the Fun. Live the Legend. · This is a concept design for the All Collections page.
@@ -1581,9 +1969,93 @@
       label.classList.toggle('show', pct >= 98);
     });
 
+    /* ---------------- FAQ ---------------- */
+    const FAQ_CATS = [
+      { key: 'all', label: 'All' },
+      { key: 'shipping', label: 'Shipping' },
+      { key: 'orders', label: 'Orders & Payment' },
+      { key: 'product', label: 'Product & Battery' },
+      { key: 'warranty', label: 'Warranty & Returns' },
+    ];
+
+    const FAQS = [
+      { id: 1, cat: 'shipping', q: 'How long does delivery take?', a: 'Most orders ship within 24–48 hours and arrive in 3–6 business days depending on your location. You\'ll get a tracking link by SMS and email as soon as it\'s dispatched.' },
+      { id: 2, cat: 'shipping', q: 'Do you offer free shipping?', a: 'Yes — any order over ₹2,999 ships free across India. Orders below that have a flat ₹99 shipping fee, shown at checkout before you pay.' },
+      { id: 3, cat: 'orders', q: 'Can I cancel or edit my order after placing it?', a: 'You can cancel or edit an order within 2 hours of placing it by contacting support — after that it usually enters packing and can\'t be changed.' },
+      { id: 4, cat: 'orders', q: 'What payment methods do you accept?', a: 'We accept UPI, credit/debit cards, net banking, and popular wallets. Prepaid orders also get an extra 3% off, applied automatically at checkout.' },
+      { id: 5, cat: 'orders', q: 'Is Cash on Delivery available?', a: 'COD is available on most pin codes for orders under ₹5,000. You\'ll see the option at checkout if your area is eligible.' },
+      { id: 6, cat: 'product', q: 'What battery do these RC cars use, and how long do they last?', a: 'Most drift and mini cars use a rechargeable 2200mAh Li-ion pack, giving roughly 20–25 minutes of continuous run time per full charge (around 60–90 minutes to charge).' },
+      { id: 7, cat: 'product', q: 'Are spare parts easy to find if something breaks?', a: 'Yes — tires, batteries, and universal controllers are sold separately in our Parts collection, and most are cross-compatible across the drift and mini ranges.' },
+      { id: 8, cat: 'product', q: 'What age group are these toys suitable for?', a: 'Most models are recommended for ages 8+. Hobby-grade builds like crawlers and truggies are better suited for 14+ due to higher speeds and more advanced controls.' },
+      { id: 9, cat: 'warranty', q: 'What\'s covered under warranty?', a: 'Every vehicle comes with a 6-month warranty against manufacturing defects — motor, chassis, and receiver. Batteries carry a 3-month warranty since they\'re a wear item.' },
+      { id: 10, cat: 'warranty', q: 'What\'s your return policy?', a: 'We accept returns within 7 days of delivery if the item is unused, in original packaging, and not a batteries/parts item. Refunds are processed within 5–7 business days after pickup.' },
+      { id: 11, cat: 'warranty', q: 'My RC car arrived damaged — what do I do?', a: 'Contact us within 48 hours with a photo or short video of the damage and we\'ll arrange a free replacement or refund — no need to return the damaged unit first.' },
+    ];
+
+    let faqCat = 'all';
+    let faqSearch = '';
+
+    const faqTagsEl = document.getElementById('faqTags');
+    FAQ_CATS.forEach(c => {
+      const b = document.createElement('button');
+      b.className = 'faq-tag' + (c.key === 'all' ? ' active' : '');
+      b.dataset.cat = c.key;
+      b.textContent = c.label;
+      b.onclick = () => {
+        faqCat = c.key;
+        document.querySelectorAll('.faq-tag').forEach(t => t.classList.toggle('active', t.dataset.cat === c.key));
+        renderFaqs();
+      };
+      faqTagsEl.appendChild(b);
+    });
+
+    function buildFaqItem(item) {
+      const el = document.createElement('div');
+      el.className = 'faq-item';
+      el.dataset.id = item.id;
+      const catLabel = FAQ_CATS.find(c => c.key === item.cat)?.label || item.cat;
+      el.innerHTML = `
+    <button class="faq-q" onclick="toggleFaq(${item.id})">
+      <span class="q-left"><span class="cat-chip">${catLabel}</span><span>${item.q}</span></span>
+      <span class="plus"></span>
+    </button>
+    <div class="faq-a-wrap">
+      <div class="faq-a-inner">
+        <div class="faq-a">${item.a}</div>
+      </div>
+    </div>
+  `;
+      return el;
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faqList');
+      list.innerHTML = '';
+      const filtered = FAQS.filter(f => {
+        const catOk = faqCat === 'all' ? true : f.cat === faqCat;
+        const searchOk = faqSearch ? (f.q.toLowerCase().includes(faqSearch) || f.a.toLowerCase().includes(faqSearch)) : true;
+        return catOk && searchOk;
+      });
+      filtered.forEach(f => list.appendChild(buildFaqItem(f)));
+      document.getElementById('faqEmpty').classList.toggle('show', filtered.length === 0);
+    }
+
+    function toggleFaq(id) {
+      const item = document.querySelector(`.faq-item[data-id="${id}"]`);
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    document.getElementById('faqSearchInput').addEventListener('input', e => {
+      faqSearch = e.target.value.toLowerCase();
+      renderFaqs();
+    });
+
     /* ---------------- init ---------------- */
     renderHotRail();
     renderGrid();
+    renderFaqs();
   </script>
 </body>
 
